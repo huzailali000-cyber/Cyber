@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Medic Eagle — MDCAT Practice</title>
+	<meta name="description" content="Medic Eagle — Stylish, interactive MDCAT MCQs for English, Physics, Chemistry, and Biology." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="./assets/css/styles.css" />
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='%2315d1ff' d='M8 40c10 2 18-8 24-14s12-8 24-6c-8 4-10 8-14 14s-10 12-22 12c-6 0-10-2-12-6z'/><circle cx='48' cy='12' r='6' fill='%23ffd166'/></svg>">
+</head>
+<body>
+	<div class="background">
+		<div class="bg-gradient"></div>
+		<div class="bg-noise"></div>
+		<div class="bg-blob bg-blob-a"></div>
+		<div class="bg-blob bg-blob-b"></div>
+	</div>
+
+	<header class="site-header">
+		<div class="container">
+			<a class="brand" href="#" aria-label="Medic Eagle Home">
+				<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+					<defs>
+						<linearGradient id="eagleG" x1="0" x2="1" y1="0" y2="1">
+							<stop offset="0%" stop-color="#7c3aed" />
+							<stop offset="100%" stop-color="#06b6d4" />
+						</linearGradient>
+					</defs>
+					<path fill="url(#eagleG)" d="M8 40c10 2 18-8 24-14s12-8 24-6c-8 4-10 8-14 14s-10 12-22 12c-6 0-10-2-12-6z"></path>
+					<circle cx="49" cy="12" r="6" fill="#fbbf24"></circle>
+				</svg>
+				<span class="brand-name">Medic <em>Eagle</em></span>
+			</a>
+			<nav class="main-nav" aria-label="Subjects">
+				<button class="nav-pill is-active" data-subject="eng">English</button>
+				<button class="nav-pill" data-subject="phy">Physics</button>
+				<button class="nav-pill" data-subject="chem">Chemistry</button>
+				<button class="nav-pill" data-subject="bio">Biology</button>
+			</nav>
+			<div class="actions">
+				<button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle dark mode">
+					<span class="icon-sun" aria-hidden="true"></span>
+					<span class="icon-moon" aria-hidden="true"></span>
+				</button>
+			</div>
+		</div>
+	</header>
+
+	<main class="container app-shell">
+		<section class="hero">
+			<h1 class="headline">Master MDCAT with confidence</h1>
+			<p class="subhead">Curated, interactive MCQs for <strong>English</strong>, <strong>Physics</strong>, <strong>Chemistry</strong>, and <strong>Biology</strong> — crafted for clarity and speed.</p>
+		</section>
+
+		<section class="quiz-card" aria-live="polite">
+			<div class="quiz-topbar">
+				<div class="badge" id="subjectBadge">English</div>
+				<div class="toggle">
+					<input id="shuffleToggle" type="checkbox" />
+					<label for="shuffleToggle">Shuffle</label>
+				</div>
+			</div>
+
+			<div class="progress">
+				<div class="progress-text"><span id="progressIndex">1</span>/<span id="progressTotal">1</span></div>
+				<div class="progress-bar"><span id="progressBar"></span></div>
+			</div>
+
+			<article class="question" id="question">
+				<h2 id="questionText">Loading…</h2>
+				<form id="options" class="options" role="group" aria-label="Answer choices"></form>
+				<div id="explanation" class="explanation" hidden></div>
+			</article>
+
+			<footer class="controls">
+				<button id="prevBtn" class="btn ghost" disabled>Previous</button>
+				<div class="control-spacer"></div>
+				<button id="nextBtn" class="btn">Next</button>
+				<button id="submitBtn" class="btn primary" hidden>Submit</button>
+				<button id="restartBtn" class="btn ghost" hidden>Restart</button>
+			</footer>
+		</section>
+
+		<section id="results" class="results-card" hidden>
+			<h2>Results</h2>
+			<p class="score"><span id="scoreText">0</span></p>
+			<div id="reviewList" class="review-list"></div>
+			<div class="results-actions">
+				<button id="reviewBtn" class="btn">Review answers</button>
+				<button id="againBtn" class="btn primary">Try again</button>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container foot-inner">
+			<p>Built with <span class="heart">❤</span> for MDCAT aspirants — <strong>Medic Eagle</strong></p>
+		</div>
+	</footer>
+
+	<script src="./assets/js/app.js" defer></script>
+</body>
+</html>
+
